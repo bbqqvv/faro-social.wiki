@@ -2,7 +2,7 @@
 
 > [!IMPORTANT]
 > **Project Status:** 🚧 Development | **Version:** 1.0.0-alpha
-> **Thesis Defense:** Fall 2026 | **Tech Stack:** Spring Boot 3.4 + React 19 + Gemini AI
+> **Thesis Defense:** Fall 2026 | **Tech Stack:** Spring Boot 3.4 + Next.js 16 + Gemini AI
 
 ---
 
@@ -111,6 +111,32 @@ sequenceDiagram
         Graph->>Graph: Create Node (:User) in Neo4j
         deactivate Graph
     end
+```
+### 2.4. Real-Time Chat Architecture (WebSocket + Redis)
+> [!NOTE]
+> **Scalability Strategy:** Mặc dù Demo chỉ chạy **1 Server**, kiến trúc này được thiết kế để sẵn sàng mở rộng lên **N Server** (Horizontal Scaling) trong tương lai mà không cần sửa code, nhờ cơ chế **Redis Pub/Sub**.
+
+```mermaid
+sequenceDiagram
+    participant UA as User A
+    participant S1 as Server Instance 1
+    participant Redis as Redis (Pub/Sub)
+    participant S2 as Server Instance 2
+    participant DB as MySQL (Chat History)
+    participant UB as User B
+    
+    UA->>S1: 1. WebSocket: "Hello" (to User B)
+    
+    par Real-Time Delivery (Fast)
+        S1->>Redis: 2. Publish (Channel: user_B, Msg: "Hello")
+        Redis->>S2: 3. Subscribe Trigger
+        S2->>UB: 4. WebSocket Push: "Hello"
+    and Persistence (Async)
+        S1->>DB: 5. Save Message (State: SENT)
+    end
+    
+    UB-->>S2: 6. Ack (Đã nhận)
+    S2->>DB: 7. Update Status (State: DELIVERED)
 ```
 
 ---
@@ -247,6 +273,19 @@ sequenceDiagram
 | `GET` | `/api/v1/graph/friends` | Lấy danh sách bạn bè |
 | `GET` | `/api/v1/graph/suggest` | **AI Suggestion:** Gợi ý kết bạn |
 </details>
+### 6.1. Docker Services
+Hỗ trợ triển khai nhanh bằng `docker-compose up`:
+
+*   `gateway:8080`, `main-service:8081`, `graph-service:8082`, `media-service:8083`, `ai-service:8000`
+*   `nextjs-app:3000` (Frontend Server)
+*   **Databases:** `mysql:3306`, `neo4j:7474`, `mongodb:27017`, `redis:6379`, `minio:9000`
+*   **Infra:** `kafka:9092`, `zookeeper:2181`
+*   **Optional:** `elasticsearch:9200`, `qdrant:6333` (Vector DB)
+
+### 6.2. Roadmap (6 tháng)
+1.  **Tháng 1-2 (Foundation):** Setup Backend Microservices + Next.js UI Base (Tailwind).
+2.  **Tháng 3-4 (Core Features):** Post CRUD, Auth (JWT), Neo4j Graph Integration, Chat Real-time.
+3.  **Tháng 5-6 (Intelligence):** Integrate AI Models (Moderation + RecSys), Testing, Deployment, Thesis Writing.
 
 ---
-> *Documented by FARO Team © 2026*
+> *Tài liệu này là một phần của Đồ án Tốt nghiệp - Project FARO.*
