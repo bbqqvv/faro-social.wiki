@@ -1,1 +1,2 @@
 CONVENTION: https://docs.google.com/spreadsheets/d/1b-axnZ_UFXLWMamlJML-iPHixjGYpbFnlRzPErcVrOI/edit?usp=sharing
+DOCUMENT SPEC: https://docs.google.com/spreadsheets/d/11ahnBZGgSD88HFTEuWxxXMb4ya1zcGUeEWBz6-683A4/edit?usp=sharing
