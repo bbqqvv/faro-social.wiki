@@ -282,10 +282,17 @@ Hỗ trợ triển khai nhanh bằng `docker-compose up`:
 *   **Infra:** `kafka:9092`, `zookeeper:2181`
 *   **Optional:** `elasticsearch:9200`, `qdrant:6333` (Vector DB)
 
-### 6.2. Roadmap (6 tháng)
-1.  **Tháng 1-2 (Foundation):** Setup Backend Microservices + Next.js UI Base (Tailwind).
-2.  **Tháng 3-4 (Core Features):** Post CRUD, Auth (JWT), Neo4j Graph Integration, Chat Real-time.
-3.  **Tháng 5-6 (Intelligence):** Integrate AI Models (Moderation + RecSys), Testing, Deployment, Thesis Writing.
+### 6.2. Roadmap (6 tháng - AI Accelerated)
+> [!TIP]
+> **Chiến lược:** Tận dụng AI Coding để rút ngắn thời gian Dev App, dành 70% thời gian cho phần "Khó" (AI Research).
+
+1.  **Tháng 1-2 (Rapid Core Development):**
+    *   Hoàn thiện 90% tính năng App (Post, Chat, Noti) nhờ AI Coding Assistant.
+    *   Setup hạ tầng Microservices & DevOps.
+2.  **Tháng 3-6 (Deep Tech & Research):**
+    *   **The Hard Part:** Fine-tune model PhoBERT (Moderation) & Train LightGCN (RecSys).
+    *   **Optimization:** Stress test với 10k users, tối ưu Redis/Kafka.
+    *   **Thesis Writing:** Viết báo cáo và đo đạc chỉ số (Accuracy, Latency).
 
 ---
 > *Tài liệu này là một phần của Đồ án Tốt nghiệp - Project FARO.*
